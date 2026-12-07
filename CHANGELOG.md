@@ -1,5 +1,17 @@
 # HITT App Changelog
 
+## [2026-12-07] — Settings buttons, body scan and wearable detection fixes (1.0.14 build 352, Android versionCode 23)
+
+Replaces build 350 / versionCode 22 in the pending Garmin release, so it also carries everything in build 351. Found by fixing the typecheck: the weekly health check had been typechecking nothing, and 117 errors were hiding real bugs.
+
+- **Fixed: "Open Settings" buttons did nothing** on the GPS-denied banners (Routes, Activity Live, Triathlon) and on Notification settings. They called an `openUrl` that `@capacitor/app` doesn't have. A small native `AppSettings` plugin now opens the app's own settings page on iOS and Android, and the notification settings page directly where the OS supports it (`48732f5`)
+- **Fixed: wearable auto-detect never saved.** `WearableDetectPlugin` was compiled in but never registered, and the save was an upsert missing the required `workout_goal`, so it failed for everyone (0 of 46 users had a detected wearable). SYNC-01 and SYNC-05 now guard both
+- **Fixed: Body Scan never told the AI about your training.** It read a `workout_category` column that doesn't exist, so the AI always got "No workout data". It now counts completed sessions in the last 30 days by workout category
+- **Fixed: admin coach save failed silently** while showing "Coach added". The form now edits Remote / In-person price per session (the columns the app actually uses) and shows an error if the save fails
+- **Fixed: new community posts didn't appear live** until a refresh
+- **Dependencies:** security updates (lodash, cross-spawn and 12 others pinned to patched versions), Capacitor 8.6.3, Supabase types regenerated from the live database
+- **Check on a real device:** Google sign-in on iOS (social-login plugin updated), each Open Settings button, and the notification settings button on Android
+
 ## [2026-11-23] — Sleep detail page and dead-link fixes (1.0.14 build 351)
 
 Uploaded to TestFlight 23 November 2026 (delivery `5ef9135e-b59f-4f4e-adf2-302c4025ec5f`), for testing only. Build 350 stays in App Review unchanged. No Android build yet.
