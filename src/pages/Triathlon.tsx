@@ -5,7 +5,7 @@ import {
   Trophy, Lock, Unlock, Watch, ChevronRight, Check, Minus, Plus, Share2, Medal,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { App as CapApp } from "@capacitor/app";
+import { openAppSettings } from "@/plugins/AppSettingsPlugin";
 import { CompletionSummary } from "@/components/workout/CompletionSummary";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
@@ -638,7 +638,7 @@ const Triathlon = () => {
                     <div style={{ fontSize: 12, color: C.dim, lineHeight: 1.5 }}>Enable location in Settings to track this leg.</div>
                   </div>
                   <button
-                    onClick={() => CapApp.openUrl({ url: 'app-settings:' }).catch(() => {})}
+                    onClick={() => openAppSettings()}
                     style={{ padding: '10px 24px', borderRadius: 12, background: '#ef4444', border: 'none', color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer', WebkitTapHighlightColor: 'transparent' }}
                   >
                     Open Settings

@@ -3206,11 +3206,15 @@ async function runGarminCoachingAuditTests() {
     const ok = src.includes('@objc(WearableDetectPlugin)')
       && src.includes('CAPPluginMethod(name: "detect"')
       && src.includes('canOpenURL(');
-    if (ok) {
-      pass('SYNC-01', 'WearableDetectPlugin.swift registers detect + calls canOpenURL');
+    // Local plugins aren't auto-registered: without this line detect() is rejected
+    // as unimplemented and auto-detect silently finds nothing (Dec 2026).
+    const registered = readRepo('ios/App/App/ViewController.swift').includes('registerPluginInstance(WearableDetectPlugin())');
+    if (ok && registered) {
+      pass('SYNC-01', 'WearableDetectPlugin.swift registers detect, calls canOpenURL, and is registered on the bridge');
     } else {
       fail('SYNC-01', 'WearableDetectPlugin.swift structure',
-        'Missing @objc decorator, detect method registration, or canOpenURL call');
+        registered ? 'Missing @objc decorator, detect method registration, or canOpenURL call'
+          : 'WearableDetectPlugin is not registered in ViewController.swift');
     }
   } catch (e: any) {
     fail('SYNC-01', 'WearableDetectPlugin.swift source', e.message);
@@ -3274,14 +3278,16 @@ async function runGarminCoachingAuditTests() {
     const src = readRepo('src/hooks/useWearableAutoDetect.ts');
     const usesPlugin = src.includes('detectInstalledVendors');
     const idempotent = src.includes('hasRun');
-    const writesPrefs = /workout_preferences[\s\S]{0,200}upsert/.test(src)
+    // update, not upsert: workout_goal is NOT NULL, so an upsert without it always failed (Dec 2026)
+    const writesPrefs = /workout_preferences[\s\S]{0,200}\.update\(/.test(src)
+      && !/\.upsert\(/.test(src)
       && src.includes('declared_wearable_vendor')
       && src.includes('declared_wearable_source');
     if (usesPlugin && idempotent && writesPrefs) {
-      pass('SYNC-05', 'useWearableAutoDetect calls detectInstalledVendors, is idempotent, upserts workout_preferences');
+      pass('SYNC-05', 'useWearableAutoDetect calls detectInstalledVendors, is idempotent, updates workout_preferences');
     } else {
       fail('SYNC-05', 'useWearableAutoDetect contract',
-        `Missing: ${[!usesPlugin && 'plugin call', !idempotent && 'idempotency guard', !writesPrefs && 'prefs upsert'].filter(Boolean).join(', ')}`);
+        `Missing: ${[!usesPlugin && 'plugin call', !idempotent && 'idempotency guard', !writesPrefs && 'prefs update (not upsert)'].filter(Boolean).join(', ')}`);
     }
   } catch (e: any) {
     fail('SYNC-05', 'useWearableAutoDetect source', e.message);

@@ -102,17 +102,16 @@ export function useWearableAutoDetect(): void {
 
     (async () => {
       try {
+        // Only update an existing row: workout_goal is NOT NULL, so an upsert without
+        // it fails even when the row exists. Onboarding creates the row.
         const { data: prefs } = await supabase
           .from("workout_preferences")
           .select("declared_wearable_vendor, declared_wearable_detected_at, declared_wearable_source")
           .eq("user_id", user.id)
           .maybeSingle();
+        if (!prefs) return;
 
-        const stored = (prefs ?? {
-          declared_wearable_vendor: null,
-          declared_wearable_detected_at: null,
-          declared_wearable_source: null,
-        }) as StoredPrefs;
+        const stored = prefs as StoredPrefs;
 
         const fresh = await resolveVendor(user.id);
         if (!fresh) return;
@@ -120,12 +119,12 @@ export function useWearableAutoDetect(): void {
 
         await supabase
           .from("workout_preferences")
-          .upsert({
-            user_id: user.id,
+          .update({
             declared_wearable_vendor: fresh.vendor,
             declared_wearable_detected_at: new Date().toISOString(),
             declared_wearable_source: fresh.source,
-          }, { onConflict: "user_id" });
+          })
+          .eq("user_id", user.id);
       } catch {
         // Never break the app for a background detection failure.
       }

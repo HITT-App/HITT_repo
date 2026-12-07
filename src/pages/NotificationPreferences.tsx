@@ -7,34 +7,17 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
-import { App as CapApp } from "@capacitor/app";
+import { openAppSettings } from "@/plugins/AppSettingsPlugin";
 
-// OS-specific label + settings-URI for the "enable notifications" nudge.
-// iOS: app-settings: jumps straight to the app's own settings screen.
-// Android: package: URI opens the app's info page inside Android Settings,
-// where the user can toggle "Notifications" back on.
-const settingsCopy = (): { label: string; uri: string } => {
-  const platform = Capacitor.getPlatform();
-  if (platform === 'android') {
-    return {
-      label: 'Android Settings → Apps → HIIT Fitness → Notifications',
-      uri: 'package:com.hiitfitness.app',
-    };
+// OS-specific path to the app's notification settings, shown alongside the button.
+const settingsCopy = (): { label: string } => {
+  if (Capacitor.getPlatform() === 'android') {
+    return { label: 'Android Settings → Apps → HIIT Fitness → Notifications' };
   }
-  return {
-    label: 'iOS Settings → HIIT → Notifications',
-    uri: 'app-settings:',
-  };
+  return { label: 'iOS Settings → HIIT → Notifications' };
 };
 
-async function openOsNotificationSettings() {
-  const { uri } = settingsCopy();
-  try {
-    await CapApp.openUrl({ url: uri });
-  } catch {
-    // Fallback: nothing else we can do; user has to go manually.
-  }
-}
+const openOsNotificationSettings = () => openAppSettings('notifications');
 
 interface Prefs {
   push_enabled: boolean;

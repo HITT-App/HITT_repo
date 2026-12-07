@@ -199,21 +199,19 @@ export const useCommunityPosts = () => {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'community_posts' },
         async (payload) => {
-          // Fetch the single new post with its joined profile so we can prepend it
+          // community_posts has no foreign key to community_profiles, so PostgREST
+          // can't embed it: fetch the post and the author's profile separately.
           const newRow = payload.new as { id: string; user_id: string; created_at: string };
           try {
-            const { data, error } = await supabase
-              .from('community_posts')
-              .select('*, community_profiles(display_name, username, avatar_url)')
-              .eq('id', newRow.id)
-              .single();
+            const [{ data, error }, { data: cp }] = await Promise.all([
+              supabase.from('community_posts').select('*').eq('id', newRow.id).single(),
+              supabase
+                .from('community_profiles')
+                .select('display_name, username, avatar_url')
+                .eq('user_id', newRow.user_id)
+                .maybeSingle(),
+            ]);
             if (error || !data) return;
-
-            const cp = data.community_profiles as {
-              display_name: string | null;
-              username: string | null;
-              avatar_url: string | null;
-            } | null;
 
             // Fallback profile fetch only if community profile is missing
             let mp: { display_name: string | null; avatar_url: string | null } | undefined;
@@ -232,7 +230,6 @@ export const useCommunityPosts = () => {
               tags: data.tags || [],
               poll_options: data.poll_options as CommunityPost['poll_options'],
               workout_data: data.workout_data as CommunityPost['workout_data'],
-              community_profiles: undefined,
               profile: {
                 display_name: cp?.display_name || mp?.display_name || null,
                 username: cp?.username || null,

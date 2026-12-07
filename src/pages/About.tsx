@@ -49,7 +49,7 @@ export default function About() {
   }
 
   const openExternal = async (url: string) => {
-    try { await CapApp.openUrl({ url }) } catch { window.open(url, '_blank') }
+    window.open(url, '_blank')
   }
 
   const emailSupport = () => {

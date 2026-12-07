@@ -22,7 +22,7 @@ export default function AdminCoaches() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [selectedCoach, setSelectedCoach] = useState<any>(null);
-  const [formData, setFormData] = useState({ name: "", bio: "", avatar_url: "", hourly_rate: 50, is_available: true });
+  const [formData, setFormData] = useState({ name: "", bio: "", avatar_url: "", price_per_session_min: 50, price_per_session_max: 50, is_available: true });
 
   const fetchCoaches = async () => {
     const { data } = await supabase.from("coaches").select("*").order("created_at", { ascending: false });
@@ -34,13 +34,13 @@ export default function AdminCoaches() {
 
   const openCreateDialog = () => {
     setSelectedCoach(null);
-    setFormData({ name: "", bio: "", avatar_url: "", hourly_rate: 50, is_available: true });
+    setFormData({ name: "", bio: "", avatar_url: "", price_per_session_min: 50, price_per_session_max: 50, is_available: true });
     setDialogOpen(true);
   };
 
   const openEditDialog = (coach: any) => {
     setSelectedCoach(coach);
-    setFormData({ name: coach.name, bio: coach.bio || "", avatar_url: coach.avatar_url || "", hourly_rate: coach.hourly_rate || 50, is_available: coach.is_available ?? true });
+    setFormData({ name: coach.name, bio: coach.bio || "", avatar_url: coach.avatar_url || "", price_per_session_min: coach.price_per_session_min ?? 50, price_per_session_max: coach.price_per_session_max ?? 50, is_available: coach.is_available ?? true });
     setDialogOpen(true);
   };
 
@@ -48,8 +48,15 @@ export default function AdminCoaches() {
     if (!formData.name.trim()) { toast({ variant: "destructive", title: "Name is required" }); return; }
     setSaving(true);
     try {
-      if (selectedCoach) { await supabase.from("coaches").update(formData).eq("id", selectedCoach.id); toast({ title: "Coach updated" }); }
-      else { await supabase.from("coaches").insert(formData); toast({ title: "Coach added" }); }
+      if (selectedCoach) {
+        const { error } = await supabase.from("coaches").update(formData).eq("id", selectedCoach.id);
+        if (error) throw error;
+        toast({ title: "Coach updated" });
+      } else {
+        const { error } = await supabase.from("coaches").insert(formData);
+        if (error) throw error;
+        toast({ title: "Coach added" });
+      }
       setDialogOpen(false); fetchCoaches();
     } catch { toast({ variant: "destructive", title: "Error saving" }); }
     finally { setSaving(false); }
@@ -82,7 +89,7 @@ export default function AdminCoaches() {
                 <TableRow key={coach.id}>
                   <TableCell><div className="flex items-center gap-3"><Avatar className="h-8 w-8"><AvatarImage src={coach.avatar_url || undefined} /><AvatarFallback>{coach.name?.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar><span className="font-medium">{coach.name}</span></div></TableCell>
                   <TableCell className="hidden sm:table-cell"><div className="flex items-center gap-1"><Star className="h-4 w-4 fill-amber-400 text-amber-400" />{coach.rating?.toFixed(1) || "N/A"}</div></TableCell>
-                  <TableCell className="hidden sm:table-cell">${coach.hourly_rate}/hr</TableCell>
+                  <TableCell className="hidden sm:table-cell">${coach.price_per_session_min ?? "?"}–${coach.price_per_session_max ?? "?"}/session</TableCell>
                   <TableCell className="hidden sm:table-cell"><Badge variant={coach.is_available ? "default" : "secondary"}>{coach.is_available ? "Yes" : "No"}</Badge></TableCell>
                   <TableCell><div className="flex gap-1"><Button variant="ghost" size="icon" onClick={() => openEditDialog(coach)}><Pencil className="h-4 w-4" /></Button><Button variant="ghost" size="icon" onClick={() => { setSelectedCoach(coach); setDeleteDialogOpen(true); }}><Trash2 className="h-4 w-4 text-destructive" /></Button></div></TableCell>
                 </TableRow>
@@ -98,7 +105,10 @@ export default function AdminCoaches() {
             <div className="space-y-2"><Label>Name</Label><Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} /></div>
             <div className="space-y-2"><Label>Bio</Label><Textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })} rows={3} /></div>
             <div className="space-y-2"><Label>Avatar URL</Label><Input value={formData.avatar_url} onChange={(e) => setFormData({ ...formData, avatar_url: e.target.value })} /></div>
-            <div className="space-y-2"><Label>Hourly Rate ($)</Label><Input type="number" value={formData.hourly_rate} onChange={(e) => setFormData({ ...formData, hourly_rate: parseInt(e.target.value) || 0 })} /></div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2"><Label>Remote ($/session)</Label><Input type="number" value={formData.price_per_session_min} onChange={(e) => setFormData({ ...formData, price_per_session_min: parseInt(e.target.value) || 0 })} /></div>
+              <div className="space-y-2"><Label>In-person ($/session)</Label><Input type="number" value={formData.price_per_session_max} onChange={(e) => setFormData({ ...formData, price_per_session_max: parseInt(e.target.value) || 0 })} /></div>
+            </div>
             <div className="flex items-center justify-between"><Label>Available</Label><Switch checked={formData.is_available} onCheckedChange={(c) => setFormData({ ...formData, is_available: c })} /></div>
           </div>
           <DialogFooter><Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button><Button onClick={handleSave} disabled={saving}>{saving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}{selectedCoach ? "Update" : "Add"}</Button></DialogFooter>

@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { CompletionSummary } from "@/components/workout/CompletionSummary";
 import { Analytics } from "@/lib/analytics";
 import { getSportConfig } from "@/lib/sports";
-import { App as CapApp } from "@capacitor/app";
+import { openAppSettings } from "@/plugins/AppSettingsPlugin";
 import { Preferences } from "@capacitor/preferences";
 
 import { GpsFilter, haversineDistance, type GpsPoint } from "@/lib/gps-filter";
@@ -721,7 +721,7 @@ const ActivityLive = () => {
     const gpsLabel = gpsStatus === 'active' ? 'GPS ready' : gpsStatus === 'denied' ? 'Location access denied' : 'Acquiring GPS…';
     const isDenied = gpsStatus === 'denied';
 
-    const openSettings = () => CapApp.openUrl({ url: 'app-settings:' }).catch(() => {});
+    const openSettings = () => openAppSettings();
 
     return (
       <div style={{ height: '100dvh', background: RC.bg, display: 'flex', flexDirection: 'column', color: RC.fg, paddingTop: 'calc(var(--safe-area-inset-top, 44px) + 8px)' }}>

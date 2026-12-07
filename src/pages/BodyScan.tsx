@@ -19,7 +19,7 @@ import { recordActiveDay } from "@/lib/activeDay"
 import { toast } from "sonner"
 import { format, subDays } from "date-fns"
 
-interface BodyAnalysis {
+type BodyAnalysis = {
   estimatedBodyFat: number
   bodyType: string
   muscleDevelopment: {
@@ -45,15 +45,6 @@ const MEASUREMENT_FIELDS = [
   { key: "thigh_right", label: "Right Thigh", unit: "cm", icon: "🦵" },
   { key: "neck", label: "Neck", unit: "cm", icon: "📏" },
 ]
-
-/**
- * `body_scans` (and its new `photo_path` column) aren't in the generated Database
- * types — src/integrations/supabase/types.ts predates them, which is also why the
- * repo carries pre-existing type errors against it. Cast once here rather than
- * sprinkling `as any` across every call site.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as any
 
 const POSE_GUIDES = [
   { label: "Front", instruction: "Stand facing the camera, arms slightly away from body" },
@@ -235,7 +226,7 @@ const BodyScan = () => {
   // The bucket is private, so display needs short-lived signed URLs.
   const loadPhotoCompare = useCallback(async () => {
     if (!user) return
-    const { data } = await db
+    const { data } = await supabase
       .from("body_scans")
       .select("id, photo_path, scanned_at")
       .eq("user_id", user.id)
@@ -415,15 +406,15 @@ const BodyScan = () => {
       const since = subDays(new Date(), 30).toISOString()
       const { data: workoutRows } = await supabase
         .from("scheduled_workouts")
-        .select("workout_category")
+        .select("workouts(category)")
         .eq("user_id", user.id)
-        .gte("scheduled_date", since)
+        .gte("completed_at", since)
 
       let workoutSummary = "No workout data available."
       if (workoutRows && workoutRows.length > 0) {
         const counts: Record<string, number> = {}
         for (const row of workoutRows) {
-          const cat = (row.workout_category || "uncategorised").toLowerCase()
+          const cat = (row.workouts?.category || "uncategorised").toLowerCase()
           counts[cat] = (counts[cat] ?? 0) + 1
         }
         const parts = Object.entries(counts)
@@ -503,7 +494,7 @@ const BodyScan = () => {
         })
       }
       if (analysis) {
-        const { data: scanRow, error: scanError } = await db
+        const { data: scanRow, error: scanError } = await supabase
           .from("body_scans")
           .insert({
             user_id: user.id,
@@ -526,7 +517,7 @@ const BodyScan = () => {
               .from("body-scan-photos")
               .upload(path, blob, { contentType: "image/jpeg", upsert: true })
             if (upErr) throw upErr
-            await db.from("body_scans").update({ photo_path: path }).eq("id", scanRow.id)
+            await supabase.from("body_scans").update({ photo_path: path }).eq("id", scanRow.id)
           } catch (photoErr) {
             console.error("Progress photo upload failed", photoErr)
             toast.error("Scan saved, but the progress photo couldn't be stored.")
@@ -546,7 +537,7 @@ const BodyScan = () => {
           mdSummary ? `muscle development: ${mdSummary}` : null,
           obs ? `key observation: ${obs}` : null,
         ].filter(Boolean)
-        await db.rpc("upsert_user_memory_key", {
+        await supabase.rpc("upsert_user_memory_key", {
           p_user_id: user.id,
           p_key: "physique",
           p_value: physiqueParts.join(". "),

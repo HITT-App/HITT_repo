@@ -26,6 +26,7 @@
 		BB000001000000000000AA06 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB000001000000000000AA05 /* WatchConnectivity.framework */; };
 		BB000001000000000000BB02 /* HealthWritePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000BB01 /* HealthWritePlugin.swift */; };
 		BB000001000000000000CC02 /* WearableDetectPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000CC01 /* WearableDetectPlugin.swift */; };
+		BB000001000000000000DD02 /* AppSettingsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000DD01 /* AppSettingsPlugin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,6 +94,7 @@
 		BB000001000000000000AA05 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
 		BB000001000000000000BB01 /* HealthWritePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWritePlugin.swift; sourceTree = "<group>"; };
 		BB000001000000000000CC01 /* WearableDetectPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearableDetectPlugin.swift; sourceTree = "<group>"; };
+		BB000001000000000000DD01 /* AppSettingsPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -198,6 +200,7 @@
 				BB000001000000000000AA03 /* WatchPlugin.swift */,
 				BB000001000000000000BB01 /* HealthWritePlugin.swift */,
 				BB000001000000000000CC01 /* WearableDetectPlugin.swift */,
+				BB000001000000000000DD01 /* AppSettingsPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -379,6 +382,7 @@
 				BB000001000000000000AA04 /* WatchPlugin.swift in Sources */,
 				BB000001000000000000BB02 /* HealthWritePlugin.swift in Sources */,
 				BB000001000000000000CC02 /* WearableDetectPlugin.swift in Sources */,
+				BB000001000000000000DD02 /* AppSettingsPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
