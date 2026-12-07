@@ -24,31 +24,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.5"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       accountability_pairs: {
@@ -61,6 +36,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -93,6 +69,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_id?: string | null
           completed_at?: string | null
@@ -136,6 +113,7 @@ export type Database = {
           weekly_distance_km: number | null
           weekly_duration_minutes: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -164,9 +142,11 @@ export type Database = {
           avg_heart_rate: number | null
           calories_burned: number | null
           created_at: string
+          deleted_at: string | null
           distance_km: number | null
           duration_seconds: number | null
           ended_at: string | null
+          fingerprint_hash: string | null
           garmin_activity_id: string | null
           garmin_device_name: string | null
           garmin_summary_id: string | null
@@ -177,18 +157,24 @@ export type Database = {
           route_end_address: string | null
           route_start_address: string | null
           score_impact: number | null
+          source_platform: string | null
+          source_platform_id: string | null
           started_at: string
           status: string | null
+          total_volume_kg: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           avg_heart_rate?: number | null
           calories_burned?: number | null
           created_at?: string
+          deleted_at?: string | null
           distance_km?: number | null
           duration_seconds?: number | null
           ended_at?: string | null
+          fingerprint_hash?: string | null
           garmin_activity_id?: string | null
           garmin_device_name?: string | null
           garmin_summary_id?: string | null
@@ -199,8 +185,11 @@ export type Database = {
           route_end_address?: string | null
           route_start_address?: string | null
           score_impact?: number | null
+          source_platform?: string | null
+          source_platform_id?: string | null
           started_at?: string
           status?: string | null
+          total_volume_kg?: number | null
           user_id: string
         }
         Update: {
@@ -208,9 +197,11 @@ export type Database = {
           avg_heart_rate?: number | null
           calories_burned?: number | null
           created_at?: string
+          deleted_at?: string | null
           distance_km?: number | null
           duration_seconds?: number | null
           ended_at?: string | null
+          fingerprint_hash?: string | null
           garmin_activity_id?: string | null
           garmin_device_name?: string | null
           garmin_summary_id?: string | null
@@ -221,8 +212,11 @@ export type Database = {
           route_end_address?: string | null
           route_start_address?: string | null
           score_impact?: number | null
+          source_platform?: string | null
+          source_platform_id?: string | null
           started_at?: string
           status?: string | null
+          total_volume_kg?: number | null
           user_id?: string
         }
         Relationships: []
@@ -239,6 +233,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_types?: string[] | null
           created_at?: string
@@ -279,6 +274,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           completed_at?: string | null
@@ -314,6 +310,7 @@ export type Database = {
       ai_generation_log: {
         Row: {
           created_at: string
+          deleted_at: string | null
           error: string | null
           generation_type: string
           id: string
@@ -321,12 +318,14 @@ export type Database = {
           latency_ms: number | null
           model: string | null
           output_tokens: number | null
-          prompt: Json
+          prompt: NonNullable<Json>
           response: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           error?: string | null
           generation_type: string
           id?: string
@@ -334,12 +333,13 @@ export type Database = {
           latency_ms?: number | null
           model?: string | null
           output_tokens?: number | null
-          prompt: Json
+          prompt: NonNullable<Json>
           response?: Json | null
           user_id: string
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           error?: string | null
           generation_type?: string
           id?: string
@@ -347,179 +347,8 @@ export type Database = {
           latency_ms?: number | null
           model?: string | null
           output_tokens?: number | null
-          prompt?: Json
+          prompt?: NonNullable<Json>
           response?: Json | null
-          user_id?: string
-        }
-        Relationships: []
-      }
-      garmin_connections: {
-        Row: {
-          ai_consent_at: string | null
-          ai_consent_withdrawn_at: string | null
-          ai_memory_snapshot: Json | null
-          ai_purge_from: string | null
-          connected_at: string
-          course_import_consented_at: string | null
-          disconnect_reason: string | null
-          disconnected_at: string | null
-          garmin_user_id: string
-          last_activity_at: string | null
-          last_workout_pushed_at: string | null
-          last_workout_sync_at: string | null
-          permissions: string[]
-          permissions_changed_at: number | null
-          status: string
-          user_id: string
-          workout_import_consented_at: string | null
-        }
-        Insert: {
-          ai_consent_at?: string | null
-          ai_consent_withdrawn_at?: string | null
-          ai_memory_snapshot?: Json | null
-          ai_purge_from?: string | null
-          connected_at?: string
-          course_import_consented_at?: string | null
-          disconnect_reason?: string | null
-          disconnected_at?: string | null
-          garmin_user_id?: string
-          last_activity_at?: string | null
-          last_workout_pushed_at?: string | null
-          last_workout_sync_at?: string | null
-          permissions?: string[]
-          permissions_changed_at?: number | null
-          status?: string
-          user_id?: string
-          workout_import_consented_at?: string | null
-        }
-        Update: {
-          ai_consent_at?: string | null
-          ai_consent_withdrawn_at?: string | null
-          ai_memory_snapshot?: Json | null
-          ai_purge_from?: string | null
-          connected_at?: string
-          course_import_consented_at?: string | null
-          disconnect_reason?: string | null
-          disconnected_at?: string | null
-          garmin_user_id?: string
-          last_activity_at?: string | null
-          last_workout_pushed_at?: string | null
-          last_workout_sync_at?: string | null
-          permissions?: string[]
-          permissions_changed_at?: number | null
-          status?: string
-          user_id?: string
-          workout_import_consented_at?: string | null
-        }
-        Relationships: []
-      }
-      garmin_testers: {
-        Row: {
-          user_id: string
-        }
-        Insert: {
-          user_id?: string
-        }
-        Update: {
-          user_id?: string
-        }
-        Relationships: []
-      }
-      garmin_workout_links: {
-        Row: {
-          completed_activity_id: string | null
-          content_hash: string | null
-          garmin_schedule_id: number | null
-          garmin_sport: string | null
-          garmin_workout_id: number | null
-          last_error: string | null
-          scheduled_workout_id: string
-          swim_distance_m: number | null
-          sync_status: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          completed_activity_id?: string | null
-          content_hash?: string | null
-          garmin_schedule_id?: number | null
-          garmin_sport?: string | null
-          garmin_workout_id?: number | null
-          last_error?: string | null
-          scheduled_workout_id?: string
-          swim_distance_m?: number | null
-          sync_status?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Update: {
-          completed_activity_id?: string | null
-          content_hash?: string | null
-          garmin_schedule_id?: number | null
-          garmin_sport?: string | null
-          garmin_workout_id?: number | null
-          last_error?: string | null
-          scheduled_workout_id?: string
-          swim_distance_m?: number | null
-          sync_status?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      garmin_course_links: {
-        Row: {
-          content_hash: string | null
-          garmin_course_id: number | null
-          garmin_user_id: string | null
-          last_error: string | null
-          route_id: string
-          sending_until: string | null
-          sent_at: string | null
-          user_id: string
-        }
-        Insert: {
-          content_hash?: string | null
-          garmin_course_id?: number | null
-          garmin_user_id?: string | null
-          last_error?: string | null
-          route_id?: string
-          sending_until?: string | null
-          sent_at?: string | null
-          user_id?: string
-        }
-        Update: {
-          content_hash?: string | null
-          garmin_course_id?: number | null
-          garmin_user_id?: string | null
-          last_error?: string | null
-          route_id?: string
-          sending_until?: string | null
-          sent_at?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
-      garmin_activity_details: {
-        Row: {
-          garmin_activity_id: string
-          heart_rate: Json
-          route: Json
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          garmin_activity_id?: string
-          heart_rate?: Json
-          route?: Json
-          updated_at?: string
-          user_id?: string
-        }
-        Update: {
-          garmin_activity_id?: string
-          heart_rate?: Json
-          route?: Json
-          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -532,6 +361,7 @@ export type Database = {
           updated_by: string | null
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -561,6 +391,7 @@ export type Database = {
           table_name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           correlation_id?: string
@@ -598,6 +429,7 @@ export type Database = {
           requirement_type: string
           requirement_value: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -620,6 +452,43 @@ export type Database = {
         }
         Relationships: []
       }
+      body_scans: {
+        Row: {
+          analysis: NonNullable<Json>
+          confidence_level: string | null
+          created_at: string
+          deleted_at: string | null
+          estimated_body_fat: number | null
+          id: string
+          photo_path: string | null
+          scanned_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis: NonNullable<Json>
+          confidence_level?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          estimated_body_fat?: number | null
+          id?: string
+          photo_path?: string | null
+          scanned_at?: string
+          user_id: string
+        }
+        Update: {
+          analysis?: NonNullable<Json>
+          confidence_level?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          estimated_body_fat?: number | null
+          id?: string
+          photo_path?: string | null
+          scanned_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       challenge_enrollments: {
         Row: {
           challenge_id: string
@@ -630,6 +499,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           completed_at?: string | null
@@ -672,6 +542,7 @@ export type Database = {
           target_value: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           challenge_type?: string
           created_at?: string
@@ -709,9 +580,11 @@ export type Database = {
           is_pinned: boolean
           media_url: string | null
           message_type: string
+          moderation_hidden: boolean
           reply_to_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -720,6 +593,7 @@ export type Database = {
           is_pinned?: boolean
           media_url?: string | null
           message_type?: string
+          moderation_hidden?: boolean
           reply_to_id?: string | null
           user_id: string
         }
@@ -731,6 +605,7 @@ export type Database = {
           is_pinned?: boolean
           media_url?: string | null
           message_type?: string
+          moderation_hidden?: boolean
           reply_to_id?: string | null
           user_id?: string
         }
@@ -754,6 +629,7 @@ export type Database = {
           is_available: boolean | null
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           coach_id: string
           created_at?: string
@@ -801,6 +677,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           coach_id: string
           created_at?: string
@@ -877,6 +754,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available_days?: string[] | null
           available_hours_end?: string | null
@@ -955,6 +833,7 @@ export type Database = {
           user_id: string
           workout_time_preference: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_max?: number | null
           budget_min?: number | null
@@ -1013,6 +892,7 @@ export type Database = {
           user_id: string
           user_phone: string | null
         }
+        ComputedFields: never
         Insert: {
           cancellation_reason?: string | null
           cancelled_at?: string | null
@@ -1079,6 +959,7 @@ export type Database = {
           created_at: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -1097,17 +978,22 @@ export type Database = {
         Row: {
           content: string
           created_at: string
+          deleted_at: string | null
           id: string
           likes_count: number | null
+          moderation_hidden: boolean
           parent_id: string | null
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           likes_count?: number | null
+          moderation_hidden?: boolean
           parent_id?: string | null
           post_id: string
           user_id: string
@@ -1115,8 +1001,10 @@ export type Database = {
         Update: {
           content?: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           likes_count?: number | null
+          moderation_hidden?: boolean
           parent_id?: string | null
           post_id?: string
           user_id?: string
@@ -1146,6 +1034,7 @@ export type Database = {
           participant_1: string
           participant_2: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1165,18 +1054,22 @@ export type Database = {
       community_follows: {
         Row: {
           created_at: string
+          deleted_at: string | null
           follower_id: string
           following_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           follower_id: string
           following_id: string
           id?: string
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           follower_id?: string
           following_id?: string
           id?: string
@@ -1187,13 +1080,16 @@ export type Database = {
         Row: {
           comment_id: string | null
           created_at: string
+          deleted_at: string | null
           id: string
           post_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id?: string | null
           created_at?: string
+          deleted_at?: string | null
           id?: string
           post_id?: string | null
           user_id: string
@@ -1201,6 +1097,7 @@ export type Database = {
         Update: {
           comment_id?: string | null
           created_at?: string
+          deleted_at?: string | null
           id?: string
           post_id?: string | null
           user_id?: string
@@ -1229,14 +1126,17 @@ export type Database = {
           created_at: string | null
           id: string
           is_read: boolean | null
+          moderation_hidden: boolean
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
           created_at?: string | null
           id?: string
           is_read?: boolean | null
+          moderation_hidden?: boolean
           sender_id: string
         }
         Update: {
@@ -1245,6 +1145,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           is_read?: boolean | null
+          moderation_hidden?: boolean
           sender_id?: string
         }
         Relationships: [
@@ -1262,6 +1163,7 @@ export type Database = {
           actor_id: string
           comment_id: string | null
           created_at: string | null
+          deleted_at: string | null
           id: string
           is_read: boolean | null
           metadata: Json | null
@@ -1269,10 +1171,12 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           comment_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           is_read?: boolean | null
           metadata?: Json | null
@@ -1284,6 +1188,7 @@ export type Database = {
           actor_id?: string
           comment_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           is_read?: boolean | null
           metadata?: Json | null
@@ -1311,13 +1216,16 @@ export type Database = {
       community_poll_votes: {
         Row: {
           created_at: string
+          deleted_at: string | null
           id: string
           option_index: number
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           option_index: number
           post_id: string
@@ -1325,6 +1233,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           option_index?: number
           post_id?: string
@@ -1348,9 +1257,11 @@ export type Database = {
           comments_count: number | null
           content: string
           created_at: string
+          deleted_at: string | null
           id: string
           image_url: string | null
           likes_count: number | null
+          moderation_hidden: boolean
           poll_options: Json | null
           post_type: string
           tags: string[] | null
@@ -1358,6 +1269,7 @@ export type Database = {
           user_id: string
           workout_data: Json | null
         }
+        ComputedFields: never
         Insert: {
           after_image_url?: string | null
           before_image_url?: string | null
@@ -1365,9 +1277,11 @@ export type Database = {
           comments_count?: number | null
           content: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           image_url?: string | null
           likes_count?: number | null
+          moderation_hidden?: boolean
           poll_options?: Json | null
           post_type?: string
           tags?: string[] | null
@@ -1382,9 +1296,11 @@ export type Database = {
           comments_count?: number | null
           content?: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           image_url?: string | null
           likes_count?: number | null
+          moderation_hidden?: boolean
           poll_options?: Json | null
           post_type?: string
           tags?: string[] | null
@@ -1412,6 +1328,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           banner_url?: string | null
@@ -1451,13 +1368,16 @@ export type Database = {
       community_reactions: {
         Row: {
           created_at: string | null
+          deleted_at: string | null
           id: string
           post_id: string
           reaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           post_id: string
           reaction_type?: string
@@ -1465,6 +1385,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           post_id?: string
           reaction_type?: string
@@ -1483,18 +1404,22 @@ export type Database = {
       community_saved_posts: {
         Row: {
           created_at: string | null
+          deleted_at: string | null
           id: string
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           post_id: string
           user_id: string
         }
         Update: {
           created_at?: string | null
+          deleted_at?: string | null
           id?: string
           post_id?: string
           user_id?: string
@@ -1513,19 +1438,24 @@ export type Database = {
         Row: {
           background_color: string | null
           created_at: string
+          deleted_at: string | null
           expires_at: string
           id: string
           media_url: string | null
+          moderation_hidden: boolean
           story_type: string
           text_content: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           background_color?: string | null
           created_at?: string
+          deleted_at?: string | null
           expires_at?: string
           id?: string
           media_url?: string | null
+          moderation_hidden?: boolean
           story_type?: string
           text_content?: string | null
           user_id: string
@@ -1533,9 +1463,11 @@ export type Database = {
         Update: {
           background_color?: string | null
           created_at?: string
+          deleted_at?: string | null
           expires_at?: string
           id?: string
           media_url?: string | null
+          moderation_hidden?: boolean
           story_type?: string
           text_content?: string | null
           user_id?: string
@@ -1549,6 +1481,7 @@ export type Database = {
           user_id: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           story_id: string
@@ -1571,16 +1504,65 @@ export type Database = {
           },
         ]
       }
+      content_reports: {
+        Row: {
+          content_id: string
+          content_snapshot: string | null
+          content_type: string
+          created_at: string
+          details: string | null
+          id: string
+          reason: string
+          reported_user_id: string | null
+          reporter_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_id: string
+          content_snapshot?: string | null
+          content_type: string
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason: string
+          reported_user_id?: string | null
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Update: {
+          content_id?: string
+          content_snapshot?: string | null
+          content_type?: string
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason?: string
+          reported_user_id?: string | null
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       conversations: {
         Row: {
           created_at: string
+          deleted_at: string | null
           id: string
           title: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           title?: string | null
           updated_at?: string
@@ -1588,6 +1570,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           title?: string | null
           updated_at?: string
@@ -1599,14 +1582,17 @@ export type Database = {
         Row: {
           created_at: string
           date: string
+          deleted_at: string | null
           energy: number | null
           id: string
           mood: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
+          deleted_at?: string | null
           energy?: number | null
           id?: string
           mood: string
@@ -1615,9 +1601,38 @@ export type Database = {
         Update: {
           created_at?: string
           date?: string
+          deleted_at?: string | null
           energy?: number | null
           id?: string
           mood?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_insights: {
+        Row: {
+          created_at: string
+          generated_at: string
+          id: string
+          insight_text: string
+          insight_type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          insight_text: string
+          insight_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          insight_text?: string
+          insight_type?: string
           user_id?: string
         }
         Relationships: []
@@ -1633,6 +1648,7 @@ export type Database = {
           id: string
           record_count: number | null
         }
+        ComputedFields: never
         Insert: {
           access_type: string
           accessed_record_id?: string | null
@@ -1655,6 +1671,68 @@ export type Database = {
         }
         Relationships: []
       }
+      device_push_tokens: {
+        Row: {
+          id: string
+          platform: string
+          token: string
+          updated_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          platform?: string
+          token: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          id?: string
+          platform?: string
+          token?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      error_logs: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          metadata: Json | null
+          source: string
+          stack: string | null
+          url: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          metadata?: Json | null
+          source: string
+          stack?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          metadata?: Json | null
+          source?: string
+          stack?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       feature_flags: {
         Row: {
           created_at: string | null
@@ -1664,6 +1742,7 @@ export type Database = {
           name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -1682,6 +1761,401 @@ export type Database = {
         }
         Relationships: []
       }
+      garmin_activity_details: {
+        Row: {
+          garmin_activity_id: string
+          heart_rate: NonNullable<Json>
+          route: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          garmin_activity_id: string
+          heart_rate?: NonNullable<Json>
+          route?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          garmin_activity_id?: string
+          heart_rate?: NonNullable<Json>
+          route?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_connections: {
+        Row: {
+          ai_consent_at: string | null
+          ai_consent_withdrawn_at: string | null
+          ai_memory_snapshot: Json | null
+          ai_purge_from: string | null
+          connected_at: string
+          course_import_consented_at: string | null
+          disconnect_reason: string | null
+          disconnected_at: string | null
+          garmin_user_id: string
+          last_activity_at: string | null
+          last_workout_pushed_at: string | null
+          last_workout_sync_at: string | null
+          permissions: string[]
+          permissions_changed_at: number | null
+          status: string
+          user_id: string
+          workout_import_consented_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_consent_at?: string | null
+          ai_consent_withdrawn_at?: string | null
+          ai_memory_snapshot?: Json | null
+          ai_purge_from?: string | null
+          connected_at?: string
+          course_import_consented_at?: string | null
+          disconnect_reason?: string | null
+          disconnected_at?: string | null
+          garmin_user_id: string
+          last_activity_at?: string | null
+          last_workout_pushed_at?: string | null
+          last_workout_sync_at?: string | null
+          permissions?: string[]
+          permissions_changed_at?: number | null
+          status?: string
+          user_id: string
+          workout_import_consented_at?: string | null
+        }
+        Update: {
+          ai_consent_at?: string | null
+          ai_consent_withdrawn_at?: string | null
+          ai_memory_snapshot?: Json | null
+          ai_purge_from?: string | null
+          connected_at?: string
+          course_import_consented_at?: string | null
+          disconnect_reason?: string | null
+          disconnected_at?: string | null
+          garmin_user_id?: string
+          last_activity_at?: string | null
+          last_workout_pushed_at?: string | null
+          last_workout_sync_at?: string | null
+          permissions?: string[]
+          permissions_changed_at?: number | null
+          status?: string
+          user_id?: string
+          workout_import_consented_at?: string | null
+        }
+        Relationships: []
+      }
+      garmin_course_links: {
+        Row: {
+          content_hash: string | null
+          garmin_course_id: number | null
+          garmin_user_id: string | null
+          last_error: string | null
+          route_id: string
+          sending_until: string | null
+          sent_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash?: string | null
+          garmin_course_id?: number | null
+          garmin_user_id?: string | null
+          last_error?: string | null
+          route_id: string
+          sending_until?: string | null
+          sent_at?: string | null
+          user_id: string
+        }
+        Update: {
+          content_hash?: string | null
+          garmin_course_id?: number | null
+          garmin_user_id?: string | null
+          last_error?: string | null
+          route_id?: string
+          sending_until?: string | null
+          sent_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "garmin_course_links_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      garmin_oauth_results: {
+        Row: {
+          access_expires_at: string
+          access_token_enc: string
+          expires_at: string
+          garmin_user_id: string
+          permissions: string[]
+          refresh_expires_at: string
+          refresh_token_enc: string
+          result_hash: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_expires_at: string
+          access_token_enc: string
+          expires_at: string
+          garmin_user_id: string
+          permissions?: string[]
+          refresh_expires_at: string
+          refresh_token_enc: string
+          result_hash: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          access_expires_at?: string
+          access_token_enc?: string
+          expires_at?: string
+          garmin_user_id?: string
+          permissions?: string[]
+          refresh_expires_at?: string
+          refresh_token_enc?: string
+          result_hash?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_oauth_states: {
+        Row: {
+          code_verifier: string
+          expires_at: string
+          state: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code_verifier: string
+          expires_at: string
+          state: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code_verifier?: string
+          expires_at?: string
+          state?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_one_off_workouts: {
+        Row: {
+          created_at: string
+          id: string
+          payload: NonNullable<Json>
+          user_id: string
+          workout_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          payload: NonNullable<Json>
+          user_id: string
+          workout_date: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          user_id?: string
+          workout_date?: string
+        }
+        Relationships: []
+      }
+      garmin_pairings: {
+        Row: {
+          attempts: number
+          code_hash: string
+          created_at: string
+          device_label: string | null
+          expires_at: string
+          id: string
+          last_seen_at: string | null
+          redeemed_at: string | null
+          revoked_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          code_hash: string
+          created_at?: string
+          device_label?: string | null
+          expires_at: string
+          id?: string
+          last_seen_at?: string | null
+          redeemed_at?: string | null
+          revoked_at?: string | null
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          created_at?: string
+          device_label?: string | null
+          expires_at?: string
+          id?: string
+          last_seen_at?: string | null
+          redeemed_at?: string | null
+          revoked_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_sync_dirty: {
+        Row: {
+          marked_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          marked_at?: string
+          user_id: string
+        }
+        Update: {
+          marked_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_testers: {
+        Row: {
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          user_id: string
+        }
+        Update: {
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_tokens: {
+        Row: {
+          access_expires_at: string
+          access_token_enc: string
+          refresh_expires_at: string
+          refresh_lock_until: string | null
+          refresh_token_enc: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_expires_at: string
+          access_token_enc: string
+          refresh_expires_at: string
+          refresh_lock_until?: string | null
+          refresh_token_enc: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_expires_at?: string
+          access_token_enc?: string
+          refresh_expires_at?: string
+          refresh_lock_until?: string | null
+          refresh_token_enc?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      garmin_webhook_inbox: {
+        Row: {
+          attempts: number
+          claimed_at: string | null
+          id: number
+          last_error: string | null
+          processed_at: string | null
+          raw_body: string
+          received_at: string
+          summary_type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          claimed_at?: string | null
+          id?: never
+          last_error?: string | null
+          processed_at?: string | null
+          raw_body: string
+          received_at?: string
+          summary_type?: string | null
+        }
+        Update: {
+          attempts?: number
+          claimed_at?: string | null
+          id?: never
+          last_error?: string | null
+          processed_at?: string | null
+          raw_body?: string
+          received_at?: string
+          summary_type?: string | null
+        }
+        Relationships: []
+      }
+      garmin_workout_links: {
+        Row: {
+          completed_activity_id: string | null
+          content_hash: string | null
+          garmin_schedule_id: number | null
+          garmin_sport: string | null
+          garmin_workout_id: number | null
+          last_error: string | null
+          scheduled_workout_id: string
+          swim_distance_m: number | null
+          sync_status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_activity_id?: string | null
+          content_hash?: string | null
+          garmin_schedule_id?: number | null
+          garmin_sport?: string | null
+          garmin_workout_id?: number | null
+          last_error?: string | null
+          scheduled_workout_id: string
+          swim_distance_m?: number | null
+          sync_status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_activity_id?: string | null
+          content_hash?: string | null
+          garmin_schedule_id?: number | null
+          garmin_sport?: string | null
+          garmin_workout_id?: number | null
+          last_error?: string | null
+          scheduled_workout_id?: string
+          swim_distance_m?: number | null
+          sync_status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       google_fit_connections: {
         Row: {
           access_token: string
@@ -1693,6 +2167,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           created_at?: string
@@ -1718,6 +2193,7 @@ export type Database = {
       health_metrics: {
         Row: {
           created_at: string
+          deleted_at: string | null
           id: string
           metric_type: string
           notes: string | null
@@ -1729,8 +2205,10 @@ export type Database = {
           user_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           metric_type: string
           notes?: string | null
@@ -1744,6 +2222,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           metric_type?: string
           notes?: string | null
@@ -1759,22 +2238,26 @@ export type Database = {
       }
       hiit_score_history: {
         Row: {
-          components: Json
+          components: NonNullable<Json>
           computed_at: string
+          deleted_at: string | null
           id: string
           score: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          components?: Json
+          components?: NonNullable<Json>
           computed_at?: string
+          deleted_at?: string | null
           id?: string
           score: number
           user_id: string
         }
         Update: {
-          components?: Json
+          components?: NonNullable<Json>
           computed_at?: string
+          deleted_at?: string | null
           id?: string
           score?: number
           user_id?: string
@@ -1790,6 +2273,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean | null
           id?: string
@@ -1808,6 +2292,43 @@ export type Database = {
         }
         Relationships: []
       }
+      ingredients: {
+        Row: {
+          id: string
+          item: string
+          recipe_id: string | null
+          sort_order: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          item: string
+          recipe_id?: string | null
+          sort_order?: number | null
+        }
+        Update: {
+          id?: string
+          item?: string
+          recipe_id?: string | null
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ingredients_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ingredients_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes_full"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leaderboard_scores: {
         Row: {
           category: string
@@ -1820,6 +2341,7 @@ export type Database = {
           user_id: string
           weekly_points: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -1851,6 +2373,7 @@ export type Database = {
           category: string
           created_at: string
           custom_name: string | null
+          deleted_at: string | null
           fat_grams: number | null
           fiber_grams: number | null
           id: string
@@ -1862,12 +2385,14 @@ export type Database = {
           servings: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           calories?: number | null
           carbs_grams?: number | null
           category: string
           created_at?: string
           custom_name?: string | null
+          deleted_at?: string | null
           fat_grams?: number | null
           fiber_grams?: number | null
           id?: string
@@ -1885,6 +2410,7 @@ export type Database = {
           category?: string
           created_at?: string
           custom_name?: string | null
+          deleted_at?: string | null
           fat_grams?: number | null
           fiber_grams?: number | null
           id?: string
@@ -1908,6 +2434,7 @@ export type Database = {
       }
       meals: {
         Row: {
+          allergens: string[] | null
           calories: number | null
           carbs_grams: number | null
           category: string
@@ -1915,6 +2442,7 @@ export type Database = {
           created_at: string
           cuisine_type: string | null
           description: string | null
+          dietary_tags: string[] | null
           fat_grams: number | null
           fiber_grams: number | null
           id: string
@@ -1922,6 +2450,7 @@ export type Database = {
           ingredients: Json | null
           instructions: Json | null
           is_featured: boolean | null
+          meal_type: string | null
           name: string
           prep_time_minutes: number | null
           protein_grams: number | null
@@ -1930,7 +2459,9 @@ export type Database = {
           servings: number | null
           tags: string[] | null
         }
+        ComputedFields: never
         Insert: {
+          allergens?: string[] | null
           calories?: number | null
           carbs_grams?: number | null
           category: string
@@ -1938,6 +2469,7 @@ export type Database = {
           created_at?: string
           cuisine_type?: string | null
           description?: string | null
+          dietary_tags?: string[] | null
           fat_grams?: number | null
           fiber_grams?: number | null
           id?: string
@@ -1945,6 +2477,7 @@ export type Database = {
           ingredients?: Json | null
           instructions?: Json | null
           is_featured?: boolean | null
+          meal_type?: string | null
           name: string
           prep_time_minutes?: number | null
           protein_grams?: number | null
@@ -1954,6 +2487,7 @@ export type Database = {
           tags?: string[] | null
         }
         Update: {
+          allergens?: string[] | null
           calories?: number | null
           carbs_grams?: number | null
           category?: string
@@ -1961,6 +2495,7 @@ export type Database = {
           created_at?: string
           cuisine_type?: string | null
           description?: string | null
+          dietary_tags?: string[] | null
           fat_grams?: number | null
           fiber_grams?: number | null
           id?: string
@@ -1968,6 +2503,7 @@ export type Database = {
           ingredients?: Json | null
           instructions?: Json | null
           is_featured?: boolean | null
+          meal_type?: string | null
           name?: string
           prep_time_minutes?: number | null
           protein_grams?: number | null
@@ -1983,22 +2519,29 @@ export type Database = {
           content: string
           conversation_id: string
           created_at: string
+          deleted_at: string | null
           id: string
           role: string
+          synthetic: boolean | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           role: string
+          synthetic?: boolean | null
         }
         Update: {
           content?: string
           conversation_id?: string
           created_at?: string
+          deleted_at?: string | null
           id?: string
           role?: string
+          synthetic?: boolean | null
         }
         Relationships: [
           {
@@ -2021,6 +2564,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string | null
@@ -2045,34 +2589,44 @@ export type Database = {
       }
       notification_preferences: {
         Row: {
+          admin_notifications: boolean
           coaching_updates: boolean | null
           community_notifications: boolean | null
           created_at: string | null
           id: string
+          jarvis_nudges: boolean
           nutrition_tips: boolean | null
           push_enabled: boolean | null
+          social_notifications: boolean
           updated_at: string | null
           user_id: string
           workout_reminders: boolean | null
         }
+        ComputedFields: never
         Insert: {
+          admin_notifications?: boolean
           coaching_updates?: boolean | null
           community_notifications?: boolean | null
           created_at?: string | null
           id?: string
+          jarvis_nudges?: boolean
           nutrition_tips?: boolean | null
           push_enabled?: boolean | null
+          social_notifications?: boolean
           updated_at?: string | null
           user_id: string
           workout_reminders?: boolean | null
         }
         Update: {
+          admin_notifications?: boolean
           coaching_updates?: boolean | null
           community_notifications?: boolean | null
           created_at?: string | null
           id?: string
+          jarvis_nudges?: boolean
           nutrition_tips?: boolean | null
           push_enabled?: boolean | null
+          social_notifications?: boolean
           updated_at?: string | null
           user_id?: string
           workout_reminders?: boolean | null
@@ -2090,6 +2644,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_calories?: number | null
@@ -2114,43 +2669,59 @@ export type Database = {
       }
       nutrition_profiles: {
         Row: {
+          activity_level: string | null
           allergies: string[] | null
+          calorie_method: string | null
           created_at: string
           daily_calorie_target: number | null
           food_preferences: string[] | null
           id: string
+          meal_plan_defaults: Json | null
           notes: string | null
           onboarding_completed: boolean | null
+          onboarding_skipped: boolean | null
           protein_intake: string | null
           snack_frequency: string | null
           updated_at: string
           user_id: string
+          weight_goal: string | null
         }
+        ComputedFields: never
         Insert: {
+          activity_level?: string | null
           allergies?: string[] | null
+          calorie_method?: string | null
           created_at?: string
           daily_calorie_target?: number | null
           food_preferences?: string[] | null
           id?: string
+          meal_plan_defaults?: Json | null
           notes?: string | null
           onboarding_completed?: boolean | null
+          onboarding_skipped?: boolean | null
           protein_intake?: string | null
           snack_frequency?: string | null
           updated_at?: string
           user_id: string
+          weight_goal?: string | null
         }
         Update: {
+          activity_level?: string | null
           allergies?: string[] | null
+          calorie_method?: string | null
           created_at?: string
           daily_calorie_target?: number | null
           food_preferences?: string[] | null
           id?: string
+          meal_plan_defaults?: Json | null
           notes?: string | null
           onboarding_completed?: boolean | null
+          onboarding_skipped?: boolean | null
           protein_intake?: string | null
           snack_frequency?: string | null
           updated_at?: string
           user_id?: string
+          weight_goal?: string | null
         }
         Relationships: []
       }
@@ -2161,6 +2732,7 @@ export type Database = {
           policy_version: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           platform?: string | null
@@ -2177,31 +2749,51 @@ export type Database = {
       }
       profiles: {
         Row: {
+          ai_health_consent: boolean
           avatar_url: string | null
           created_at: string
+          deleted_at: string | null
           display_name: string | null
           fitness_goal: string | null
+          goal_prompt_last_at: string | null
+          goal_prompt_preference: string | null
           id: string
+          last_weekly_recap_at: string | null
+          time_zone: string | null
           updated_at: string
           user_id: string
           watch_type: string | null
+          user_memory: Json | null
         }
+        ComputedFields: "user_memory"
         Insert: {
+          ai_health_consent?: boolean
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           fitness_goal?: string | null
+          goal_prompt_last_at?: string | null
+          goal_prompt_preference?: string | null
           id?: string
+          last_weekly_recap_at?: string | null
+          time_zone?: string | null
           updated_at?: string
           user_id: string
           watch_type?: string | null
         }
         Update: {
+          ai_health_consent?: boolean
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           fitness_goal?: string | null
+          goal_prompt_last_at?: string | null
+          goal_prompt_preference?: string | null
           id?: string
+          last_weekly_recap_at?: string | null
+          time_zone?: string | null
           updated_at?: string
           user_id?: string
           watch_type?: string | null
@@ -2223,6 +2815,7 @@ export type Database = {
           topic: string | null
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           failure_count?: number | null
@@ -2257,6 +2850,7 @@ export type Database = {
         Row: {
           auth: string
           created_at: string | null
+          deleted_at: string | null
           endpoint: string
           id: string
           p256dh: string
@@ -2264,9 +2858,11 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string | null
+          deleted_at?: string | null
           endpoint: string
           id?: string
           p256dh: string
@@ -2277,6 +2873,7 @@ export type Database = {
         Update: {
           auth?: string
           created_at?: string | null
+          deleted_at?: string | null
           endpoint?: string
           id?: string
           p256dh?: string
@@ -2296,6 +2893,7 @@ export type Database = {
           request_count: number | null
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           blocked_at?: string | null
           created_at?: string
@@ -2316,9 +2914,115 @@ export type Database = {
         }
         Relationships: []
       }
+      recipes: {
+        Row: {
+          allergens: string[] | null
+          calories: number | null
+          carbs_g: number | null
+          category: string
+          cook_time_minutes: number | null
+          created_at: string | null
+          description: string | null
+          dietary_tags: string[] | null
+          emoji: string | null
+          external_id: string | null
+          fat_g: number | null
+          fibre_g: number | null
+          goals: string[]
+          id: string
+          image_url: string | null
+          ingredients: Json | null
+          instructions: Json | null
+          meal_type: string
+          name: string
+          prep_time_minutes: number | null
+          protein_g: number | null
+          salt_g: number | null
+          saturated_fat_g: number | null
+          serving_size: string | null
+          serving_weight_g: number | null
+          servings: number
+          sodium_mg: number | null
+          source: string
+          sugar_g: number | null
+          swap_options: string[]
+          veg_swap: string | null
+          vegan_swap: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          allergens?: string[] | null
+          calories?: number | null
+          carbs_g?: number | null
+          category: string
+          cook_time_minutes?: number | null
+          created_at?: string | null
+          description?: string | null
+          dietary_tags?: string[] | null
+          emoji?: string | null
+          external_id?: string | null
+          fat_g?: number | null
+          fibre_g?: number | null
+          goals?: string[]
+          id?: string
+          image_url?: string | null
+          ingredients?: Json | null
+          instructions?: Json | null
+          meal_type: string
+          name: string
+          prep_time_minutes?: number | null
+          protein_g?: number | null
+          salt_g?: number | null
+          saturated_fat_g?: number | null
+          serving_size?: string | null
+          serving_weight_g?: number | null
+          servings?: number
+          sodium_mg?: number | null
+          source?: string
+          sugar_g?: number | null
+          swap_options?: string[]
+          veg_swap?: string | null
+          vegan_swap?: string | null
+        }
+        Update: {
+          allergens?: string[] | null
+          calories?: number | null
+          carbs_g?: number | null
+          category?: string
+          cook_time_minutes?: number | null
+          created_at?: string | null
+          description?: string | null
+          dietary_tags?: string[] | null
+          emoji?: string | null
+          external_id?: string | null
+          fat_g?: number | null
+          fibre_g?: number | null
+          goals?: string[]
+          id?: string
+          image_url?: string | null
+          ingredients?: Json | null
+          instructions?: Json | null
+          meal_type?: string
+          name?: string
+          prep_time_minutes?: number | null
+          protein_g?: number | null
+          salt_g?: number | null
+          saturated_fat_g?: number | null
+          serving_size?: string | null
+          serving_weight_g?: number | null
+          servings?: number
+          sodium_mg?: number | null
+          source?: string
+          sugar_g?: number | null
+          swap_options?: string[]
+          veg_swap?: string | null
+          vegan_swap?: string | null
+        }
+        Relationships: []
+      }
       routes: {
         Row: {
-          coordinates: Json
+          coordinates: NonNullable<Json>
           created_at: string
           description: string | null
           difficulty: string
@@ -2337,8 +3041,9 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          coordinates?: Json
+          coordinates?: NonNullable<Json>
           created_at?: string
           description?: string | null
           difficulty?: string
@@ -2358,7 +3063,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
-          coordinates?: Json
+          coordinates?: NonNullable<Json>
           created_at?: string
           description?: string | null
           difficulty?: string
@@ -2379,40 +3084,89 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_routes: {
+        Row: {
+          created_at: string | null
+          id: string
+          route_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          id?: string
+          route_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          route_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_routes_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       scheduled_workouts: {
         Row: {
           calories_burned: number | null
           completed_at: string | null
+          completed_via_garmin: boolean
           created_at: string
+          deleted_at: string | null
           duration_minutes: number | null
           estimated_calories: number | null
           estimated_duration_minutes: number | null
+          evening_reminder_sent_at: string | null
           exercises_snapshot: ExerciseSnapshot[] | null
           id: string
+          intensity: string | null
+          missed_notified_at: string | null
+          morning_reminder_sent_at: string | null
+          plan_item_id: string | null
           rating: number | null
+          reminder_sent_at: string | null
           scheduled_date: string
           scheduled_time: string | null
           status: string | null
           user_id: string
+          why_text: string | null
           workout_description: string | null
           workout_id: string | null
           workout_source: string
           workout_title: string | null
         }
+        ComputedFields: never
         Insert: {
           calories_burned?: number | null
           completed_at?: string | null
+          completed_via_garmin?: boolean
           created_at?: string
+          deleted_at?: string | null
           duration_minutes?: number | null
           estimated_calories?: number | null
           estimated_duration_minutes?: number | null
+          evening_reminder_sent_at?: string | null
           exercises_snapshot?: ExerciseSnapshot[] | null
           id?: string
+          intensity?: string | null
+          missed_notified_at?: string | null
+          morning_reminder_sent_at?: string | null
+          plan_item_id?: string | null
           rating?: number | null
+          reminder_sent_at?: string | null
           scheduled_date: string
           scheduled_time?: string | null
           status?: string | null
           user_id: string
+          why_text?: string | null
           workout_description?: string | null
           workout_id?: string | null
           workout_source?: string
@@ -2421,23 +3175,39 @@ export type Database = {
         Update: {
           calories_burned?: number | null
           completed_at?: string | null
+          completed_via_garmin?: boolean
           created_at?: string
+          deleted_at?: string | null
           duration_minutes?: number | null
           estimated_calories?: number | null
           estimated_duration_minutes?: number | null
+          evening_reminder_sent_at?: string | null
           exercises_snapshot?: ExerciseSnapshot[] | null
           id?: string
+          intensity?: string | null
+          missed_notified_at?: string | null
+          morning_reminder_sent_at?: string | null
+          plan_item_id?: string | null
           rating?: number | null
+          reminder_sent_at?: string | null
           scheduled_date?: string
           scheduled_time?: string | null
           status?: string | null
           user_id?: string
+          why_text?: string | null
           workout_description?: string | null
           workout_id?: string | null
           workout_source?: string
           workout_title?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "scheduled_workouts_plan_item_id_fkey"
+            columns: ["plan_item_id"]
+            isOneToOne: false
+            referencedRelation: "user_workout_plan_items"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "scheduled_workouts_workout_id_fkey"
             columns: ["workout_id"]
@@ -2460,6 +3230,7 @@ export type Database = {
           user_agent_hash: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           correlation_id?: string
           created_at?: string
@@ -2492,6 +3263,7 @@ export type Database = {
           bedtime: string
           created_at: string
           deep_sleep_minutes: number | null
+          deleted_at: string | null
           duration_minutes: number | null
           id: string
           light_sleep_minutes: number | null
@@ -2505,11 +3277,13 @@ export type Database = {
           user_id: string
           wake_time: string
         }
+        ComputedFields: never
         Insert: {
           awake_minutes?: number | null
           bedtime: string
           created_at?: string
           deep_sleep_minutes?: number | null
+          deleted_at?: string | null
           duration_minutes?: number | null
           id?: string
           light_sleep_minutes?: number | null
@@ -2528,6 +3302,7 @@ export type Database = {
           bedtime?: string
           created_at?: string
           deep_sleep_minutes?: number | null
+          deleted_at?: string | null
           duration_minutes?: number | null
           id?: string
           light_sleep_minutes?: number | null
@@ -2556,6 +3331,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2594,6 +3370,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           completed_at?: string | null
@@ -2632,6 +3409,7 @@ export type Database = {
           vibration_enabled: boolean | null
           wake_time: string
         }
+        ComputedFields: never
         Insert: {
           active_days?: string[] | null
           alarm_sound?: string | null
@@ -2660,6 +3438,62 @@ export type Database = {
         }
         Relationships: []
       }
+      spoonacular_cache: {
+        Row: {
+          created_at: string
+          meals: NonNullable<Json>
+          signature: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          meals: NonNullable<Json>
+          signature: string
+        }
+        Update: {
+          created_at?: string
+          meals?: NonNullable<Json>
+          signature?: string
+        }
+        Relationships: []
+      }
+      steps: {
+        Row: {
+          id: string
+          instruction: string
+          recipe_id: string | null
+          step_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          instruction: string
+          recipe_id?: string | null
+          step_number: number
+        }
+        Update: {
+          id?: string
+          instruction?: string
+          recipe_id?: string | null
+          step_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "steps_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "steps_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes_full"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_plans: {
         Row: {
           created_at: string
@@ -2677,6 +3511,7 @@ export type Database = {
           trial_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -2718,6 +3553,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_id: string
           earned_at?: string
@@ -2748,6 +3584,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           friend_id: string
@@ -2764,6 +3601,40 @@ export type Database = {
         }
         Relationships: []
       }
+      user_goals: {
+        Row: {
+          created_at: string
+          goal_type: string | null
+          id: string
+          is_active: boolean
+          set_at: string
+          target_date: string | null
+          target_text: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          goal_type?: string | null
+          id?: string
+          is_active?: boolean
+          set_at?: string
+          target_date?: string | null
+          target_text?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          goal_type?: string | null
+          id?: string
+          is_active?: boolean
+          set_at?: string
+          target_date?: string | null
+          target_text?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_levels: {
         Row: {
           created_at: string
@@ -2774,6 +3645,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2811,6 +3683,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           calories?: number | null
           carbs_grams?: number | null
@@ -2870,6 +3743,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allergens?: string[] | null
           created_at?: string
@@ -2912,6 +3786,25 @@ export type Database = {
           },
         ]
       }
+      user_memories: {
+        Row: {
+          memory: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          memory?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          memory?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string | null
@@ -2919,6 +3812,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -2937,6 +3831,7 @@ export type Database = {
         Row: {
           created_at: string
           current_streak: number
+          deleted_at: string | null
           id: string
           last_workout_date: string | null
           longest_streak: number
@@ -2944,9 +3839,11 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_streak?: number
+          deleted_at?: string | null
           id?: string
           last_workout_date?: string | null
           longest_streak?: number
@@ -2957,6 +3854,7 @@ export type Database = {
         Update: {
           created_at?: string
           current_streak?: number
+          deleted_at?: string | null
           id?: string
           last_workout_date?: string | null
           longest_streak?: number
@@ -2969,35 +3867,44 @@ export type Database = {
       user_workout_plan_items: {
         Row: {
           completed_at: string | null
+          completed_via_garmin: boolean
           day_index: number
           estimated_calories: number | null
           estimated_duration_minutes: number | null
           exercises_snapshot: ExerciseSnapshot[] | null
           id: string
+          intensity: string | null
           notes: string | null
           plan_id: string
+          regenerated_at: string | null
           scheduled_date: string
           sequence_in_day: number
           status: string
           user_id: string
+          why_text: string | null
           workout_description: string | null
           workout_id: string | null
           workout_source: string
           workout_title: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
+          completed_via_garmin?: boolean
           day_index: number
           estimated_calories?: number | null
           estimated_duration_minutes?: number | null
           exercises_snapshot?: ExerciseSnapshot[] | null
           id?: string
+          intensity?: string | null
           notes?: string | null
           plan_id: string
+          regenerated_at?: string | null
           scheduled_date: string
           sequence_in_day?: number
           status?: string
           user_id: string
+          why_text?: string | null
           workout_description?: string | null
           workout_id?: string | null
           workout_source?: string
@@ -3005,17 +3912,21 @@ export type Database = {
         }
         Update: {
           completed_at?: string | null
+          completed_via_garmin?: boolean
           day_index?: number
           estimated_calories?: number | null
           estimated_duration_minutes?: number | null
           exercises_snapshot?: ExerciseSnapshot[] | null
           id?: string
+          intensity?: string | null
           notes?: string | null
           plan_id?: string
+          regenerated_at?: string | null
           scheduled_date?: string
           sequence_in_day?: number
           status?: string
           user_id?: string
+          why_text?: string | null
           workout_description?: string | null
           workout_id?: string | null
           workout_source?: string
@@ -3042,9 +3953,11 @@ export type Database = {
         Row: {
           created_at: string
           end_date: string
+          event_date: string | null
           generation_log_id: string | null
           goal: string | null
           id: string
+          plan_type: string
           sessions_per_week: number | null
           start_date: string
           status: string
@@ -3053,12 +3966,15 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date: string
+          event_date?: string | null
           generation_log_id?: string | null
           goal?: string | null
           id?: string
+          plan_type?: string
           sessions_per_week?: number | null
           start_date: string
           status?: string
@@ -3070,9 +3986,11 @@ export type Database = {
         Update: {
           created_at?: string
           end_date?: string
+          event_date?: string | null
           generation_log_id?: string | null
           goal?: string | null
           id?: string
+          plan_type?: string
           sessions_per_week?: number | null
           start_date?: string
           status?: string
@@ -3104,6 +4022,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3145,6 +4064,7 @@ export type Database = {
           video_url: string | null
           workout_id: string
         }
+        ComputedFields: never
         Insert: {
           body_area?: string | null
           created_at?: string
@@ -3188,7 +4108,11 @@ export type Database = {
           available_equipment: string[] | null
           created_at: string
           days_per_week: number
+          declared_wearable_detected_at: string | null
+          declared_wearable_source: string | null
+          declared_wearable_vendor: string | null
           fitness_level: string
+          garmin_setup_reminder_state: NonNullable<Json>
           id: string
           onboarding_completed: boolean | null
           session_duration: number
@@ -3197,11 +4121,16 @@ export type Database = {
           user_id: string
           workout_goal: string
         }
+        ComputedFields: never
         Insert: {
           available_equipment?: string[] | null
           created_at?: string
           days_per_week?: number
+          declared_wearable_detected_at?: string | null
+          declared_wearable_source?: string | null
+          declared_wearable_vendor?: string | null
           fitness_level: string
+          garmin_setup_reminder_state?: NonNullable<Json>
           id?: string
           onboarding_completed?: boolean | null
           session_duration?: number
@@ -3214,7 +4143,11 @@ export type Database = {
           available_equipment?: string[] | null
           created_at?: string
           days_per_week?: number
+          declared_wearable_detected_at?: string | null
+          declared_wearable_source?: string | null
+          declared_wearable_vendor?: string | null
           fitness_level?: string
+          garmin_setup_reminder_state?: NonNullable<Json>
           id?: string
           onboarding_completed?: boolean | null
           session_duration?: number
@@ -3240,6 +4173,8 @@ export type Database = {
           id: string
           notes: string | null
           paused_at: string | null
+          pb_share_notified_at: string | null
+          pb_share_reminder_at: string | null
           status: string | null
           user_id: string
           workout_description: string | null
@@ -3247,6 +4182,7 @@ export type Database = {
           workout_source: string
           workout_title: string | null
         }
+        ComputedFields: never
         Insert: {
           calories_burned?: number | null
           completed_at?: string
@@ -3261,6 +4197,8 @@ export type Database = {
           id?: string
           notes?: string | null
           paused_at?: string | null
+          pb_share_notified_at?: string | null
+          pb_share_reminder_at?: string | null
           status?: string | null
           user_id: string
           workout_description?: string | null
@@ -3282,6 +4220,8 @@ export type Database = {
           id?: string
           notes?: string | null
           paused_at?: string | null
+          pb_share_notified_at?: string | null
+          pb_share_reminder_at?: string | null
           status?: string | null
           user_id?: string
           workout_description?: string | null
@@ -3328,6 +4268,7 @@ export type Database = {
           video_url: string | null
           workout_type: string | null
         }
+        ComputedFields: never
         Insert: {
           body_areas?: string[] | null
           calories_burned?: number | null
@@ -3401,6 +4342,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           available_days?: string[] | null
           available_hours_end?: string | null
@@ -3455,16 +4397,80 @@ export type Database = {
         }
         Relationships: []
       }
+      recipes_full: {
+        Row: {
+          allergens: string[] | null
+          calories: number | null
+          carbs_g: number | null
+          category: string | null
+          description: string | null
+          dietary_tags: string[] | null
+          emoji: string | null
+          fat_g: number | null
+          id: string | null
+          ingredients: Json | null
+          meal_type: string | null
+          name: string | null
+          protein_g: number | null
+          source: string | null
+          steps: Json | null
+          veg_swap: string | null
+          vegan_swap: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          allergens?: string[] | null
+          calories?: number | null
+          carbs_g?: number | null
+          category?: string | null
+          description?: string | null
+          dietary_tags?: string[] | null
+          emoji?: string | null
+          fat_g?: number | null
+          id?: string | null
+          ingredients?: never
+          meal_type?: string | null
+          name?: string | null
+          protein_g?: number | null
+          source?: string | null
+          steps?: never
+          veg_swap?: string | null
+          vegan_swap?: string | null
+        }
+        Update: {
+          allergens?: string[] | null
+          calories?: number | null
+          carbs_g?: number | null
+          category?: string | null
+          description?: string | null
+          dietary_tags?: string[] | null
+          emoji?: string | null
+          fat_g?: number | null
+          id?: string | null
+          ingredients?: never
+          meal_type?: string | null
+          name?: string | null
+          protein_g?: number | null
+          source?: string | null
+          steps?: never
+          veg_swap?: string | null
+          vegan_swap?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       admin_get_user_emails: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           user_id: string
         }[]
       }
-      apply_security_log_retention: { Args: never; Returns: number }
+      apply_security_log_retention: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       award_points: {
         Args: { p_category?: string; p_points: number; p_user_id: string }
         Returns: undefined
@@ -3473,6 +4479,13 @@ export type Database = {
       check_and_award_badge: {
         Args: { p_badge_id: string; p_current_value: number; p_user_id: string }
         Returns: boolean
+      }
+      check_push_config: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          secret_name: string
+          status: string
+        }[]
       }
       check_rate_limit: {
         Args: {
@@ -3483,7 +4496,49 @@ export type Database = {
         }
         Returns: boolean
       }
-      cleanup_rate_limit_entries: { Args: never; Returns: number }
+      claim_garmin_inbox: {
+        Args: {
+          batch_size: number
+          lease_seconds: number
+          max_attempts: number
+        }
+        Returns: {
+          attempts: number
+          claimed_at: string | null
+          id: number
+          last_error: string | null
+          processed_at: string | null
+          raw_body: string
+          received_at: string
+          summary_type: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "garmin_webhook_inbox"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      cleanup_rate_limit_entries: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      fire_pb_share_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      fire_weekly_recaps: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      fire_workout_reminder_evening: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      fire_workout_reminder_morning: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_level_title: { Args: { level_num: number }; Returns: string }
       has_role: {
         Args: {
@@ -3503,6 +4558,24 @@ export type Database = {
         }
         Returns: string
       }
+      refresh_community_profile_counts: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
+      upsert_user_memory_key: {
+        Args: { p_key: string; p_user_id: string; p_value: string }
+        Returns: undefined
+      }
+      user_memory: {
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["profiles"]["Row"],
+            Database["public"]["Tables"]["profiles"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      workout_counted_by_app: { Args: { src: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
@@ -3521,12 +4594,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3550,11 +4623,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3575,11 +4648,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3600,11 +4673,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3617,11 +4690,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3631,9 +4704,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
